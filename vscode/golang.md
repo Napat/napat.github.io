@@ -24,8 +24,13 @@
 {
     // Formater: gofumpt 
     "editor.formatOnSave": true,
+    "editor.tabSize": 2, // default tab size
+    "editor.insertSpaces": true, // default: insert spaces instead of tabs
+    // "editor.detectIndentation": false,
     "[go]": {
         "editor.defaultFormatter": "golang.go"
+        "editor.tabSize": 4, // Go tab = 4 spaces
+        "editor.insertSpaces": false, // https://pkg.go.dev/cmd/gofmt -> uses tabs for indentation
     },
     "go.useLanguageServer": true,
     "gopls": { 
