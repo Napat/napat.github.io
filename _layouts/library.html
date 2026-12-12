@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% comment %}README.md keeps plain links for GitHub. On Pages the homepage and library share the same card data.{% endcomment %}
+<div class="wrap library-list">
+  <header class="page-head" id="index">
+    <h1>Engineering <span>notes.</span></h1>
+    <p>Guides in Thai and a little browser game built with Go.</p>
+  </header>
+  <nav class="filters" aria-label="Filter notes" hidden>
+    <a href="#index" data-filter="all" aria-current="true">All</a>
+    <a href="#vscode" data-filter="VS Code">VS Code</a>
+    <a href="#docker--container" data-filter="Docker">Docker</a>
+    <a href="#golang" data-filter="Go">Go</a>
+  </nav>
+  <div class="cards">
+    {% for item in site.data.notes %}
+    {% include card.html item=item level=2 summary=true %}
+    {% endfor %}
+  </div>
+  <a class="more" href="https://medium.com/@napatrc">More on Medium <span aria-hidden="true">↗</span></a>
+</div>

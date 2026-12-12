@@ -1,14 +1,14 @@
-# Index
+---
+layout: library
+title: Engineering notes
+section: library
+description: Notes on Go, VS Code and Docker, plus a playable WebAssembly project.
+permalink: /README.html
+---
 
-## VSCODE
+# [Engineering notes](https://napat.github.io/README.html)
 
-- [Golang Vscode Setup](https://napat.github.io/vscode/golang.html)
-- [Vscode Extensions](https://napat.github.io/vscode/extensions.html)
-
-## Docker / Container
-
-- [Nonroot container and privileged port](https://napat.github.io/docker/nonroot.html)
-
-## Golang
-
-- [Snake Game using Ebiten UI Engine and WebAssembly](https://napat.github.io/golang_2d_snake_game/)
+- [Setting up Go in VS Code](https://napat.github.io/vscode/golang.html)
+- [Recommending VS Code extensions](https://napat.github.io/vscode/extensions.html)
+- [Running Docker as non-root](https://napat.github.io/docker/nonroot.html)
+- [Snake in Go](https://napat.github.io/golang_2d_snake_game/)

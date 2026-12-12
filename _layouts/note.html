@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign note = site.data.notes | where: "id", page.note | first %}
+{% assign related = site.data.notes | where: "id", note.next | first %}
+<article class="wrap reading {{ note.id }}">
+  <a class="back" href="/README.html">{% include icon.html name='arrow' %} All notes</a>
+  <header class="article-head">
+    <div>
+      <span class="eyebrow">{{ note.label }}</span>
+      <h1 id="{{ note.anchor }}">{{ note.title }}</h1>
+    </div>
+    <img src="/assets/art/{{ note.id }}.webp" alt="" width="828" height="466">
+  </header>
+  <div class="prose" lang="th">
+    {{ content }}
+  </div>
+  <aside class="next" aria-label="Next note">
+    <a href="{{ related.path }}">
+      <img src="/assets/art/{{ related.id }}.webp" loading="lazy" width="828" height="466" alt="">
+      <div><span class="eyebrow">Read next</span><strong>{{ related.title }}</strong></div>
+      {% include icon.html name='arrow' %}
+    </a>
+  </aside>
+</article>

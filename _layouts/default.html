@@ -1,0 +1,49 @@
+{% if page.note -%}
+  {% assign entry = site.data.notes | where: "id", page.note | first -%}
+{% endif -%}
+{% assign title = entry.title | default: page.title -%}
+{% assign description = entry.description | default: page.description -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f20">
+  <title>{{ title | escape }} · {{ site.title }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title | escape }} · Napat">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ site.url }}/assets/art/{{ entry.id | default: 'bangkok' }}.webp">
+  <link rel="icon" type="image/webp" href="/assets/art/terminal.webp">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body class="{{ page.section }}" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/"><img src="/assets/art/terminal.webp" width="42" height="42" alt="">Napat<span>.</span></a>
+      <a href="/"{% if page.section == 'home' %} aria-current="page"{% endif %}>Home</a>
+      <a href="/README.html"{% if page.section == 'library' %} aria-current="page"{% elsif page.note %} aria-current="location"{% endif %}>Notes</a>
+      <a href="/#about">About</a>
+      <span class="social">
+        <a href="https://github.com/Napat" aria-label="GitHub" title="GitHub">{% include icon.html name='github' %}</a>
+        <a href="https://medium.com/@napatrc" aria-label="Medium" title="Medium">{% include icon.html name='medium' %}</a>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="wrap footer">
+    <span>© {{ site.title }}</span>
+    <a href="https://github.com/Napat">GitHub</a>
+    <a href="https://medium.com/@napatrc">Medium</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<a class="card {{ include.item.id }}" href="{{ include.item.path }}" data-topic="{{ include.item.topic }}">
+  <img src="/assets/art/{{ include.item.id }}.webp" alt="" width="828" height="466" loading="lazy">
+  <div class="caption">
+    <span class="eyebrow">{{ include.item.label }}</span>
+    <h{{ include.level }}>{{ include.item.title }}</h{{ include.level }}>
+    {% if include.summary %}<p>{{ include.item.description }}</p>{% endif %}
+  </div>
+  {% include icon.html name='arrow' %}
+</a>

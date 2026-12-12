@@ -1,0 +1,30 @@
+- id: go
+  title: Setting up Go in VS Code
+  path: /vscode/golang.html
+  topic: VS Code,Go
+  label: Go · VS Code
+  description: Install the Go tools and configure formatting, tests and coverage for your workspace.
+  anchor: golang-vscode-setup
+  next: extensions
+- id: docker
+  title: Running Docker as non-root
+  path: /docker/nonroot.html
+  topic: Docker
+  label: Docker
+  description: Run a container as a regular user and bind a service to port 80.
+  anchor: docker-with-non-root-user-and-cap_net_bind_service
+  next: snake
+- id: snake
+  title: Snake in Go
+  path: /golang_2d_snake_game/
+  topic: Go
+  label: Go · WebAssembly
+  description: Play Snake in your browser or run the Ebitengine game on your machine.
+- id: extensions
+  title: Recommending VS Code extensions
+  path: /vscode/extensions.html
+  topic: VS Code
+  label: VS Code
+  description: Share the extensions your team uses with a single file in your repository.
+  anchor: vscode-workspace-recommended-extensions
+  next: docker

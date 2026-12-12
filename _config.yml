@@ -1,3 +1,5 @@
+title: Napat Rungruangbangchan
+url: https://napat.github.io
 plugins:
   - jekyll-relative-links
 relative_links:
@@ -9,6 +11,8 @@ include:
   - LICENSE.md
   - COPYING.md
   - CODE_OF_CONDUCT.md
-  - CONTRIBUTING.md
   - ISSUE_TEMPLATE.md
   - PULL_REQUEST_TEMPLATE.md
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge

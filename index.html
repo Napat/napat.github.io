@@ -1,161 +1,56 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Page Title</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            margin: 50px;
-        }
-
-        h1,
-        h2 {
-            font-family: sans-serif;
-            text-transform: uppercase;
-        }
-
-        .title {
-            font-size: 50px;
-            text-align: center;
-            color: rgb(0, 0, 0);
-            margin: 0px auto;
-        }
-
-        .slogan {
-            font-size: 24px;
-            font-style: italic;
-            text-transform: capitalize;
-            color: rgb(0, 0, 0);
-        }
-
-        .more-space,
-        .year {
-            word-spacing: 2px;
-            color: gray;
-            font-weight: bold;
-        }
-
-        .project {
-            color: gray;
-            text-transform: uppercase;
-        }
-
-        #experience {
-            text-decoration: underline;
-        }
-
-        table.tb-experience {
-            border-collapse: collapse;
-        }
-
-        table.tb-experience th,
-        table.tb-experience td {
-            padding: 10px;
-        }
-
-        #bg-header {
-            height: 400px;
-            display: block;
-            margin: 0px auto;
-        }
-
-        .subject {
-            text-align: left;
-            color: black;
-        }
-
-        div.content {
-            width: 100%;
-            max-width: 1300px;
-            float: left;
-            clear: both;
-        }
-    </style>
-</head> 
-
-<body>
-    <div class="content">
-        <h1 class="title">About ME</h1>
-        <hr>
-        <p>
-            <img src="images/kangaroo.png" alt="" id="bg-header">
-        </p>
-        <blockquote style="text-align: center;">
-            <strong>
-                <q>Concentrate the mind on the present moment</q>
-                <br> ...Buddha...
-            </strong>
-        </blockquote>
-        <br>
-        <hr>
-        <br>
-        <div style="text-align: center;">
-            <a href="https://napat.github.io/README.html">TITLE INDEX</a>
-        </div>
-        <br>
-        <hr>
-        <h1 class="subject">Napat Rungruangbangchan</h1>
-        <h2>Contact</h2>
-        <ul>
-            <li>
-                <strong>Email</strong>: Napat.joeATgmail.com</li>
-            <li>
-                <strong>Line</strong>: Joe_jj</li>
-            <li>
-                <strong>Website</strong>:
-                <a href="https://napat.github.io/">napat.github.io</a>
-            </li>
-        </ul>
-        <h2>Graduated</h2>
-        <ul>
-            <li>Bachelor and Master degree from KMITL
-            </li>
-        </ul>
-        <h2>Talent</h2>
-        <ul>
-            <li class="more-space">C, Golang, Python, Kafka, Redis, SQL, K8s, Linux Device Driver, Embedded System (IoT), Colab, GCP, Elasticsearch
-            </li>
-        </ul>
-        <h2 id="experience">Experience</h2>
-        <table border="1" width="100%" class="tb-experience">
-            <tr>
-                <td class="year">2010 - 2012</td>
-                <td class="company">Forth Corporation</td>
-                <td class="position">Software Engineer - R&D Department</td>
-                <td class="project">MSAN, Multi-Layer-Switch, Analog Nursecall</td>
-            </tr>
-            <tr>
-                <td class="year">2013 - 2017</td>
-                <td class="company">Forth Corporation</td>
-                <td class="position">Senior Software Engineer / Assistance Team Leader / Team Leader - R&D Department</td>
-                <td class="project">GPON(OLT,ONU), Smart Vending Machine, IP Nursecall, IoT Lora Smart Gateway</td>
-            </tr>
-            <tr>
-                <td class="year">2018 - 2021</td>
-                <td class="company">Forth Corporation</td>
-                <td class="position">Senior Project Leader - R&D Department</td>
-                <td class="project">EM (Electronic Monitoring) for MOJ, EM for Marine Department, AIS-simcard sales kiosk, DTAC-simcard sales kiosk, KBANK K-Check-ID kiosk(E-KYC), 
-                    Security and hardening for Boonterm kiosk and vending machine, SCB E-KYC service(kickoff), Rabbit card sales kiosk(kickoff), Taobin(kickoff)</td>
-            </tr>
-            <tr>
-                <td class="year">2021</td>
-                <td class="company">LINE MAN Wongnai: LMWN</td>
-                <td class="position">Senior Software Engineer</td>
-                <td class="project">Half-Half(คนละครึ่ง) Government with Food Delivery, Lineman Package Store, User Segmentation</td>
-            </tr>
-            <tr>
-                <td class="year">2022 - present</td>
-                <td class="company">Codefin</td>
-                <td class="position">Team Leader - Backend</td>
-                <td class="project">KTB Paotang digital lottory(Government lottery) from mvp1 to present</td>
-            </tr>
-        </table>
-        
+---
+layout: default
+section: home
+title: Software engineer in Thailand
+description: I’m Napat. I build Go services and developer tools. Read my engineering notes or play Snake in your browser.
+---
+<section class="hero">
+  <img class="skyline" src="/assets/art/bangkok.webp" width="2042" height="770" fetchpriority="high" alt="">
+  <div class="wrap intro">
+    <h1>Hi, I’m <span>Napat.</span></h1>
+    <p>Software engineer based in Thailand.<br>I build Go services and developer tools.</p>
+    <div class="actions">
+      <a class="button" href="/README.html">Browse notes {% include icon.html name='arrow' %}</a>
+      <a class="button secondary" href="/golang_2d_snake_game/web/index.html">{% include icon.html name='play' %} Play Snake</a>
     </div>
-</body>
+  </div>
+</section>
 
-</html>
+<section class="wrap featured" aria-labelledby="featured-title">
+  <div class="section-head">
+    <h2 id="featured-title">Featured notes</h2>
+    <a class="more" href="/README.html">All notes {% include icon.html name='arrow' %}</a>
+  </div>
+  <div class="cards">
+    {% for item in site.data.notes limit:3 %}
+    {% include card.html item=item level=3 %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">About me</h2>
+    <p>I’m <strong>Napat Rungruangbangchan</strong>. I work on Go services, developer tools and embedded systems. I earned my bachelor’s and master’s degrees at KMITL.</p>
+    <p>You can find my <a href="https://github.com/Napat/skills">agent skills</a> on GitHub and my writing on <a href="https://medium.com/@napatrc">Medium</a>.</p>
+    <details>
+      <summary>Languages and tools</summary>
+      <p>Go, C, Python, SQL, Kafka, Redis, Elasticsearch, Kubernetes, Google Cloud, Colab, Linux device drivers and IoT.</p>
+    </details>
+  </div>
+  <div class="contact">
+    <h2>Contact</h2>
+    <dl>
+      <dt>Email</dt><dd>Napat.joe [at] gmail.com</dd>
+      <dt>LINE</dt><dd>Joe_jj</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Napat">@Napat</a></dd>
+      <dt>Medium</dt><dd><a href="https://medium.com/@napatrc">@napatrc</a></dd>
+    </dl>
+  </div>
+</section>
+
+<figure class="wrap quote">
+  <img src="/images/kangaroo.png" width="66" height="52" loading="lazy" alt="">
+  <blockquote>“Concentrate the mind on the present moment.”</blockquote>
+  <figcaption>— Buddha</figcaption>
+</figure>
