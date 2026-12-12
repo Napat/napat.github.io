@@ -5,7 +5,7 @@ layout: default
 <div class="wrap library-list">
   <header class="page-head" id="index">
     <h1>Engineering <span>notes.</span></h1>
-    <p>Guides in Thai and a little browser game built with Go.</p>
+    <p>Guides in Thai, a browser game built with Go and my earlier writing.</p>
   </header>
   <nav class="filters" aria-label="Filter notes" hidden>
     <a href="#index" data-filter="all" aria-current="true">All</a>
@@ -18,5 +18,5 @@ layout: default
     {% include card.html item=item level=2 summary=true %}
     {% endfor %}
   </div>
-  <a class="more" href="https://medium.com/@napatrc">More on Medium <span aria-hidden="true">↗</span></a>
+  {% include archive.html %}
 </div>

@@ -1,7 +1,8 @@
 const filters = document.querySelector('.filters');
 if (filters) {
   const links = Array.from(filters.querySelectorAll('a'));
-  const cards = document.querySelectorAll('.card');
+  const cards = document.querySelectorAll('[data-topic]');
+  const archive = document.querySelector('.archive');
 
   function showTopic() {
     const active = links.find(link => link.hash === location.hash) || links[0];
@@ -13,6 +14,7 @@ if (filters) {
     for (const card of cards) {
       card.hidden = topic !== 'all' && !card.dataset.topic.split(',').includes(topic);
     }
+    if (archive) archive.hidden = !archive.querySelector('[data-topic]:not([hidden])');
   }
 
   filters.hidden = false;

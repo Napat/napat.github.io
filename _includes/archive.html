@@ -1,0 +1,29 @@
+{% assign stories = site.archive | sort: "original_date" | reverse %}
+{% assign count = include.limit | default: stories.size %}
+<section class="archive" id="medium" aria-labelledby="archive-heading">
+  <div class="section-head">
+    <h2 id="archive-heading">Medium archive</h2>
+    {% if count < stories.size %}
+    <a class="more" href="/README.html#medium">All {{ stories.size }} posts {% include icon.html name='arrow' %}</a>
+    {% else %}
+    <a class="more" href="https://medium.com/@napatrc">@napatrc <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+  <ul class="story-list">
+    {% for story in stories limit:count %}
+    <li data-topic="{{ story.topics }}">
+      <a class="story" href="{{ story.url }}">
+        <img src="{{ story.preview }}" loading="lazy" width="144" height="81" alt="">
+        <div>
+          <div class="byline">
+            <time datetime="{{ story.original_date }}">{{ story.original_date | date: "%-d %b %Y" }}</time>
+            <span>{{ story.subject }}</span>
+          </div>
+          <h3 lang="th">{{ story.title | escape }}</h3>
+        </div>
+        {% include icon.html name='arrow' %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

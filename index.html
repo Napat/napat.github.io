@@ -22,11 +22,15 @@ description: I’m Napat. I build Go services and developer tools. Read my engin
     <a class="more" href="/README.html">All notes {% include icon.html name='arrow' %}</a>
   </div>
   <div class="cards">
-    {% for item in site.data.notes limit:3 %}
+    {% for item in site.data.notes %}
     {% include card.html item=item level=3 %}
     {% endfor %}
   </div>
 </section>
+
+<div class="wrap">
+  {% include archive.html limit=3 %}
+</div>
 
 <section class="wrap about" id="about" aria-labelledby="about-title">
   <div>

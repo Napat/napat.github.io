@@ -1,5 +1,17 @@
 title: Napat Rungruangbangchan
 url: https://napat.github.io
+collections:
+  archive:
+    output: true
+    permalink: /blog/:name/
+defaults:
+  - scope:
+      path: ""
+      type: archive
+    values:
+      layout: archived
+      section: article
+      lang: th
 plugins:
   - jekyll-relative-links
 relative_links:
