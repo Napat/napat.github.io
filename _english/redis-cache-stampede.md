@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/redis-cache-stampede/
 title: "When a hot key expires in Redis"
 description: "How singleflight and Redis leases reduce duplicate database reads in a Go application running on several pods."
 ---

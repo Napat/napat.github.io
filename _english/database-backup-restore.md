@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/database-backup-restore/
 title: "Database cleanup, backups and restores"
 description: "How to choose a backup and decide whether to use DELETE, TRUNCATE or DROP in a maintenance window."
 ---

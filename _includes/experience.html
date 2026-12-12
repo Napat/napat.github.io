@@ -1,30 +1,19 @@
-<section class="wrap career" id="experience" aria-labelledby="career-heading">
-  <div class="section-head">
-    <h2 id="career-heading">{{ ui.work }}</h2>
-    <a class="more" href="{{ site.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
-  </div>
-  <ol class="timeline">
+<section class="career" id="experience" aria-labelledby="career-heading">
+  <h2 id="career-heading">{{ ui.work }}</h2>
+  <ol class="positions">
     {% for job in site.data.experience %}
-    <li>
+    <li id="projects-{{ job.company | slugify }}">
+      <h3 lang="en">{{ job.company }}</h3>
       <div class="period">{% include period.html role=job %}</div>
-      <div class="employer">
-        <h3 lang="en">{{ job.company }}</h3>
-        <p class="job-title">{{ job.title[page.lang] }}</p>
-        <p>{{ job.summary[page.lang] }}</p>
-        {% if job.roles %}
-        <details>
-          <summary>{{ ui.history }}</summary>
-          <ol class="roles">
-            {% for role in job.roles %}
-            <li>
-              <span class="period">{% include period.html role=role %}</span>
-              <span>{{ role[page.lang] }}</span>
-            </li>
-            {% endfor %}
-          </ol>
-        </details>
-        {% endif %}
-      </div>
+      <p class="job-title">{{ job.title[page.lang] }}</p>
+      <details class="projects">
+        <summary aria-label="{{ ui.projects }} · {{ job.company }}">{{ ui.projects }}</summary>
+        <ul class="project-list">
+          {% for project in job.projects %}
+          <li>{{ project[page.lang] }}</li>
+          {% endfor %}
+        </ul>
+      </details>
     </li>
     {% endfor %}
   </ol>

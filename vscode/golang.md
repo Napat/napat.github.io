@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/vscode/golang.html
 layout: note
 section: article
 note: go
@@ -6,14 +7,14 @@ note: go
 
 ## Installation
 
-1. เปิด VS Code แล้วติดตั้งส่วนขยาย [Go for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=golang.go) ให้เรียบร้อย
-2. เปิด Command Palette ด้วย `Cmd+Shift+P` บน macOS หรือ `Ctrl+Shift+P` บน Windows และ Linux จากนั้นเลือก `Go: Install/Update Tools` แล้วติดตั้งเครื่องมือที่ต้องการ
+1. Install [Go for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=golang.go).
+2. Open the Command Palette with `Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Linux and Windows. Run `Go: Install/Update Tools` and select the tools you need.
 
-![รายการเครื่องมือ Go ใน VS Code](/images/vscode-gotools-install.jpg)
+![List of Go tools in VS Code](/images/vscode-gotools-install.jpg)
 
 ## Settings
 
-สร้างไฟล์ `.vscode/settings.json` ที่รากของโปรเจกต์เพื่อกำหนดค่าเฉพาะสำหรับ workspace นี้
+Create `.vscode/settings.json` in the project root to keep these preferences local to this workspace.
 
 ```text
 foo/
@@ -21,7 +22,7 @@ foo/
     └── settings.json
 ```
 
-ตัวอย่าง `settings.json`
+This example uses gofumpt for formatting and shows test coverage in the gutter when you save or run a test.
 
 ```jsonc
 {

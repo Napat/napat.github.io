@@ -4,9 +4,9 @@ section: article
 note: extensions
 ---
 
-Add `.vscode/extensions.json` to your repository. When someone clones the project and opens it in VS Code, the editor will suggest installing the extensions in that list.
+เพิ่มไฟล์ `.vscode/extensions.json` ใน repository เพื่อแนะนำส่วนขยายที่ทีมใช้ เมื่อเพื่อนร่วมทีม clone โปรเจกต์แล้วเปิดใน VS Code โปรแกรมจะแนะนำให้ติดตั้งส่วนขยายตามรายการที่กำหนดไว้
 
-Here’s a sample configuration you can adapt to your team’s tools.
+ตัวอย่างไฟล์ `.vscode/extensions.json`
 
 ```json
 {

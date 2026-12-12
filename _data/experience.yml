@@ -2,46 +2,39 @@
   start: "2022-02"
   title:
     th: หัวหน้าทีมพัฒนาซอฟต์แวร์
-    en: Technical Team Lead, Software Engineering
-  summary:
-    th: ผมนำทีมพัฒนาระบบหลังบ้านของสลากดิจิทัล L6 บนแอปเป๋าตังตั้งแต่รุ่นแรก ดูแลการออกแบบ API และไมโครเซอร์วิสด้วย Go รวมถึงรีวิวโค้ดและช่วยทีมแก้ปัญหาในระบบจริง
-    en: I led backend development for the Paotang digital lottery (L6) from its first release. I design APIs and Go microservices, review code and help engineers troubleshoot production issues.
+    en: Technical Team Lead
+  projects:
+    - th: ออกแบบระบบ CRM สำหรับธนาคาร
+      en: Designing a CRM system for a bank
+    - th: พัฒนาระบบสลากดิจิทัล L6
+      en: Developed the L6 digital lottery platform
 - company: LINE MAN Wongnai
   start: "2021-06"
   end: "2022-01"
   title:
     th: วิศวกรซอฟต์แวร์อาวุโส
     en: Senior Software Engineer
-  summary:
-    th: ผมพัฒนาฟีเจอร์สั่งอาหารผ่านโครงการคนละครึ่ง ระบบขายแพ็กเกจของ LINE MAN และระบบแบ่งกลุ่มผู้ใช้
-    en: I worked on food delivery for Thailand’s Khon La Khrueng co-payment program, the LINE MAN package store and user segmentation.
+  projects:
+    - th: เพิ่มตัวเลือกจ่ายด้วยสิทธิคนละครึ่งเมื่อสั่งอาหาร
+      en: Added the Khon La Khrueng co-payment option to food orders
+    - th: พัฒนาระบบขายแพ็กเกจของ LINE MAN
+      en: Built the LINE MAN package store
+    - th: พัฒนาระบบแบ่งกลุ่มผู้ใช้
+      en: Built a user segmentation service
 - company: Forth Corporation
   start: "2010-04"
   end: "2021-06"
   title:
-    th: จากวิศวกรซอฟต์แวร์สู่หัวหน้าโครงการอาวุโส ฝ่ายวิจัยและพัฒนา
-    en: Software Engineer to Senior Project Leader, R&D
-  summary:
-    th: ผมเริ่มจากเขียนซอฟต์แวร์สำหรับอุปกรณ์เครือข่ายและระบบเรียกพยาบาล ก่อนมาดูแลทีมที่พัฒนาตู้บริการอัตโนมัติและระบบยืนยันตัวตน
-    en: I started with software for network equipment and nurse call systems. Later I led a team building self-service kiosks and identity verification systems.
-  roles:
-    - start: "2018-01"
-      end: "2021-06"
-      th: หัวหน้าโครงการอาวุโส
-      en: Senior Project Leader
-    - start: "2017-01"
-      end: "2017-12"
-      th: หัวหน้าทีมพัฒนาซอฟต์แวร์
-      en: Software Engineering Team Leader
-    - start: "2015-01"
-      end: "2016-12"
-      th: ผู้ช่วยหัวหน้าทีมพัฒนาซอฟต์แวร์
-      en: Assistant Software Engineering Team Leader
-    - start: "2013-01"
-      end: "2014-12"
-      th: วิศวกรซอฟต์แวร์อาวุโส
-      en: Senior Software Engineer
-    - start: "2010-04"
-      end: "2012-12"
-      th: วิศวกรซอฟต์แวร์
-      en: Software Engineer
+    th: วิศวกรซอฟต์แวร์ → หัวหน้าโครงการอาวุโส
+    en: Software Engineer → Senior Project Leader
+  projects:
+    - th: นำทีมพัฒนาซอฟต์แวร์ตู้บริการ
+      en: Led the software team for self-service kiosks
+    - th: พัฒนาระบบยืนยันตัวตนผ่านตู้บริการ
+      en: Built identity verification features for kiosks
+    - th: พัฒนาระบบติดตามเรือประมง
+      en: Worked on fishing vessel monitoring
+    - th: พัฒนาระบบเรียกพยาบาลผ่าน IP
+      en: Developed an IP-based nurse call system
+    - th: เขียนซอฟต์แวร์สำหรับอุปกรณ์เครือข่าย
+      en: Wrote software for network equipment

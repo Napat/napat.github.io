@@ -1,10 +1,35 @@
 // Both languages have real URLs. Carry over section links and the active notes filter.
 const languages = document.querySelectorAll('.languages a');
+function linkLanguagesTo(section) {
+  for (const link of languages) link.hash = section;
+}
+
 function syncSection() {
-  for (const link of languages) link.hash = location.hash;
+  // Keep existing bookmarks to the former home-page section working.
+  if (location.hash === '#experience') {
+    const profile = document.querySelector('.home .profile-link');
+    if (profile) {
+      location.replace(profile.href + location.search + location.hash);
+      return;
+    }
+  }
+  if (location.hash.startsWith('#projects-')) {
+    const company = document.getElementById(location.hash.slice(1));
+    const projects = company?.querySelector('.projects');
+    if (projects) projects.open = true;
+  }
+  linkLanguagesTo(location.hash);
 }
 syncSection();
 window.addEventListener('hashchange', syncSection);
+
+// Keep the company being read in view when switching languages.
+for (const projects of document.querySelectorAll('.positions .projects')) {
+  projects.addEventListener('toggle', () => {
+    const active = projects.open ? projects : document.querySelector('.projects[open]');
+    linkLanguagesTo(active ? active.parentElement.id : 'experience');
+  });
+}
 
 const thai = document.documentElement.lang === 'th';
 const copyLabel = thai ? 'คัดลอก' : 'Copy';

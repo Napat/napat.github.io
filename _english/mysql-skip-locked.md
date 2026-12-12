@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/mysql-skip-locked/
 title: "Building a job queue with MySQL 8 and SKIP LOCKED"
 description: "Coordinate concurrent workers with InnoDB locking reads, short transactions, retries and a Go worker using GORM."
 ---

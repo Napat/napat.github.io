@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/go-negative-caching/
 title: "Negative caching with base-n encoding in Go"
 description: "Cache repeated misses and compare memory usage for compact keys, empty structs and preallocated Go maps."
 ---

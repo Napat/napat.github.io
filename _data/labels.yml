@@ -3,8 +3,9 @@ th:
   main: เมนูหลัก
   home: หน้าแรก
   notes: บทความ
-  work: ประวัติการทำงาน
-  work_short: งาน
+  work: ประสบการณ์ทำงาน
+  projects: ตัวอย่างงาน
+  profile: รู้จักผมเพิ่มเติม
   about: เกี่ยวกับผม
   about_short: เกี่ยวกับ
   contact: ติดต่อ
@@ -23,7 +24,6 @@ th:
   tools: ภาษาและเครื่องมือ
   filter: เลือกหัวข้อ
   present: ปัจจุบัน
-  history: ดูทั้ง 5 ตำแหน่งที่ Forth
   months: [ม.ค., ก.พ., มี.ค., เม.ย., พ.ค., มิ.ย., ก.ค., ส.ค., ก.ย., ต.ค., พ.ย., ธ.ค.]
 en:
   skip: Skip to content
@@ -31,7 +31,8 @@ en:
   home: Home
   notes: Notes
   work: Work experience
-  work_short: Work
+  projects: Selected projects
+  profile: More about me
   about: About
   about_short: About
   contact: Contact
@@ -50,5 +51,4 @@ en:
   tools: Languages and tools
   filter: Filter notes
   present: Present
-  history: See all 5 roles at Forth
   months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

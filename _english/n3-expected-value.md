@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/n3-expected-value/
 title: "Exploring the expected value of Thailand’s N3 lottery"
 description: "A historical probability exercise with Python and sales figures for the draw on 1 December 2024."
 ---

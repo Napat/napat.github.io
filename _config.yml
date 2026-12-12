@@ -4,21 +4,21 @@ linkedin: https://www.linkedin.com/in/napatrc/
 collections:
   archive:
     output: true
-    permalink: /blog/:name/
+    permalink: /th/blog/:name/
   english:
     output: true
-    permalink: /en/blog/:name/
+    permalink: /blog/:name/
 defaults:
   - scope:
       path: ""
     values:
-      lang: th
+      lang: en
       prefix: ""
   - scope:
-      path: en
+      path: th
     values:
-      lang: en
-      prefix: /en
+      lang: th
+      prefix: /th
   - scope:
       path: ""
       type: archive
@@ -26,6 +26,7 @@ defaults:
       layout: archived
       section: article
       lang: th
+      prefix: /th
   - scope:
       path: ""
       type: english
@@ -33,9 +34,11 @@ defaults:
       layout: archived
       section: article
       lang: en
-      prefix: /en
 plugins:
   - jekyll-relative-links
+  - jekyll-redirect-from
+redirect_from:
+  json: false
 relative_links:
   enabled: true
   collections: true

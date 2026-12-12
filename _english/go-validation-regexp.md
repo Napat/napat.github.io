@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/go-validation-regexp/
 title: "Faster custom validation in Go with regexp.MustCompile"
 description: "A benchmark comparing per-request regexp compilation with package variables, closures and sync.Once."
 ---

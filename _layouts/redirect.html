@@ -1,0 +1,15 @@
+---
+---
+{% assign target = page.redirect.to | remove_first: site.url -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ page.redirect.to | escape }}">
+  <script>location.replace({{ target | jsonify }} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ target | escape }}"></noscript>
+</head>
+<body><a href="{{ target | escape }}">Continue to the English page</a></body>
+</html>

@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/go-time-testing/
 title: "Testing time.Sleep and retries with Go 1.25"
 description: "Compare an injected clock with testing/synctest and see how to test retry logic without waiting for real time."
 ---

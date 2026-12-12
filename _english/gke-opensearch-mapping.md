@@ -1,4 +1,5 @@
 ---
+redirect_from: /en/blog/gke-opensearch-mapping/
 title: "From GKE logs to OpenSearch"
 description: "Compare text search, dynamic objects and flattened payloads for logs that vary from one service to the next."
 ---

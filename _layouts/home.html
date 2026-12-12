@@ -11,10 +11,10 @@ layout: default
     <div class="location">{% include icon.html name='pin' %} {{ ui.location }}</div>
     {% if page.lang == 'th' %}
     <h1>สวัสดีครับ ผม<span>โจ้</span></h1>
-    <p>ผมดูแลทีม Backend ที่ Codefin<br>ออกแบบ API และพัฒนาไมโครเซอร์วิสด้วย Go</p>
+    <p>ผมเขียนระบบหลังบ้านด้วย Go<br>และทำเครื่องมือสำหรับนักพัฒนา</p>
     {% else %}
     <h1>Hi, I’m <span>Joe.</span></h1>
-    <p>I lead a backend team at Codefin.<br>We build APIs and microservices in Go.</p>
+    <p>I build backend services in Go<br>and tools for other developers.</p>
     {% endif %}
     <div class="actions">
       <a class="button" href="{{ page.prefix }}/README.html">{{ ui.browse }} {% include icon.html name='arrow' %}</a>
@@ -35,8 +35,6 @@ layout: default
   </div>
 </section>
 
-{% include experience.html %}
-
 <div class="wrap">
   {% include archive.html limit=3 %}
 </div>
@@ -45,17 +43,16 @@ layout: default
   <div>
     <h2 id="about-title">{{ ui.about }}</h2>
     {% if page.lang == 'th' %}
-    <p>ผมชื่อ <strong lang="en">{{ site.title }}</strong> เรียกผมว่าโจ้ได้ครับ ผมเรียนวิศวกรรมโทรคมนาคมที่ สจล. ทั้งปริญญาตรีและโท สนใจระบบฝังตัว และชอบทำเครื่องมือที่ช่วยให้ทีมเขียนโค้ดได้สะดวกขึ้น</p>
+    <p>ผมชื่อ <strong lang="en">{{ site.title }}</strong> เรียกผมว่าโจ้ได้ครับ</p>
     <p>ผมแชร์ <a href="https://github.com/Napat/skills">ทักษะสำหรับ AI Agent</a> ไว้บน GitHub และเขียนบันทึกจากการทำงานลง <a href="https://medium.com/@napatrc">Medium</a></p>
     {% else %}
-    <p>I’m <strong>{{ site.title }}</strong>. You can call me Joe. I studied telecommunications engineering at KMITL for both my bachelor’s and master’s degrees. I enjoy working with embedded systems and building tools for other developers.</p>
+    <p>I’m <strong>{{ site.title }}</strong>. You can call me Joe.</p>
     <p>I share my <a href="https://github.com/Napat/skills">AI agent skills</a> on GitHub and write about what I learn on <a href="https://medium.com/@napatrc">Medium</a>.</p>
     {% endif %}
-    <details>
-      <summary>{{ ui.tools }}</summary>
-      <p lang="en">Go, C, Python, SQL, Kafka, Redis, Elasticsearch, Kubernetes, Google Cloud, Colab, Linux device drivers, IoT.</p>
-    </details>
-    <a class="more play" href="/golang_2d_snake_game/web/index.html">{% include icon.html name='play' %} {{ ui.play }}</a>
+    <div class="about-links">
+      <a class="more profile-link" href="{{ page.prefix }}/about/">{{ ui.profile }} {% include icon.html name='arrow' %}</a>
+      <a class="more play" href="/golang_2d_snake_game/web/index.html">{% include icon.html name='play' %} {{ ui.play }}</a>
+    </div>
   </div>
   <div class="contact">
     <h2>{{ ui.contact }}</h2>

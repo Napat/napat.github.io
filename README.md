@@ -1,9 +1,10 @@
 ---
 layout: library
-title: บันทึกการพัฒนาซอฟต์แวร์
+title: Engineering notes
 section: library
-description: คู่มือ Go, VS Code และ Docker เกมงูที่เล่นได้ในเบราว์เซอร์ และบทความเก่าจาก Medium
+description: Guides on Go, VS Code and Docker, a playable WebAssembly project and my earlier writing on Medium.
 permalink: /README.html
+redirect_from: /en/README.html
 ---
 
 # [Engineering notes](https://napat.github.io/README.html)

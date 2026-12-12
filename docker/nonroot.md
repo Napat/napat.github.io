@@ -1,32 +1,28 @@
 ---
+redirect_from: /en/docker/nonroot.html
 layout: note
 section: article
 note: docker
 ---
 
-## TLDR
+<h2 id="tldr">In brief</h2>
 
-- การตั้งค่า USER nonroot ใน Dockerfile ช่วยเพิ่มความปลอดภัยให้กับ container
-- ตั้งค่า `setcap 'cap_net_bind_service=+ep' <filename>` เพื่อแก้ปัญหาให้ nonroot user สามารถ bind port ที่ต่ำกว่า 1024 ได้
+Run the application as a regular user. If your Linux environment restricts ports below 1024, you can grant the executable permission to bind to those ports.
 
 ## Non-root user
 
-การตั้งค่า Dockerfile ให้ container ทำงานใน identity ของ non-root user ที่มี privilege ต่ำกว่า root เป็นการเพิ่มความปลอดภัยให้กับ container สามารถทำได้ดังนี้
+Create the user in your Alpine Dockerfile and select it before the application starts.
 
 ```dockerfile
 RUN adduser -D -u 1000 nonroot
 USER nonroot
 ```
 
-หลังจากตั้งค่า USER ใน Docker container เป็น non-root แล้ว ถ้าเราใช้งานบนเครื่อง mac หรือ windows ก็จะสามารถใช้งานได้ทันทีไม่มีปัญหาอะไร
+A container that works on a development machine can fail to bind to port 80 on a Linux host. Check whether that port is privileged in your environment.
 
-แต่เมื่อนำ image ไปใช้งานในเครื่อง Linux ตั้งแต่ kernel version 2.6.24 ขึ้นไปซึ่งมีระบบการจัดการ filesystem capabilities อาจจะเกิดปัญหาขึ้นได้
-**ถ้ามีการ bind port ที่ต่ำกว่า 1024 (privileged port)** เนื่องจากการเปิดพอร์ตกลุ่มนี้จำเป็นต้องใช้ privilege ของ root
+<h3 id="วิธีการแก้ไข">Allow the application to bind to a low port</h3>
 
-### วิธีการแก้ไข
-
-เราสามารถตั้งค่า capability ให้กับ binary นั้น ๆ ได้โดยใช้คำสั่ง `setcap 'cap_net_bind_service=+ep' <filename>` เพื่อตั้งค่าให้ non-root user สามารถ bind กับ port ต่ำกว่า 1024
-ตัวอย่าง Dockerfile สำหรับ alpine linux เขียนได้ดังนี้
+Use `setcap` to assign `CAP_NET_BIND_SERVICE` to the application binary. This Alpine example installs the tool, sets the capability on `/app/main` and removes the tool before switching users.
 
 ```dockerfile
 RUN apk add --no-cache libcap && \
