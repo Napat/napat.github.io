@@ -1,9 +1,9 @@
-<a class="card {{ include.item.id }}" href="{{ include.item.path }}" data-topic="{{ include.item.topic }}">
+<a class="card {{ include.item.id }}" href="{% unless include.item.id == 'snake' %}{{ page.prefix }}{% endunless %}{{ include.item.path }}" data-topic="{{ include.item.topic }}">
   <img src="/assets/art/{{ include.item.id }}.webp" alt="" width="828" height="466" loading="lazy">
   <div class="caption">
     <span class="eyebrow">{{ include.item.label }}</span>
-    <h{{ include.level }}>{{ include.item.title }}</h{{ include.level }}>
-    {% if include.summary %}<p>{{ include.item.description }}</p>{% endif %}
+    <h{{ include.level }}>{% if page.lang == 'th' %}{{ include.item.title_th }}{% else %}{{ include.item.title }}{% endif %}</h{{ include.level }}>
+    {% if include.summary %}<p>{% if page.lang == 'th' %}{{ include.item.description_th }}{% else %}{{ include.item.description }}{% endif %}</p>{% endif %}
   </div>
   {% include icon.html name='arrow' %}
 </a>

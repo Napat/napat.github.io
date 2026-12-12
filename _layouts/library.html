@@ -2,13 +2,19 @@
 layout: default
 ---
 {% comment %}README.md keeps plain links for GitHub. On Pages the homepage and library share the same card data.{% endcomment %}
+{% assign ui = site.data.labels[page.lang] %}
 <div class="wrap library-list">
   <header class="page-head" id="index">
+    {% if page.lang == 'th' %}
+    <h1>บันทึกการพัฒนาซอฟต์แวร์<span>.</span></h1>
+    <p>คู่มือที่ผมใช้ทำงาน เกมงูที่เขียนด้วย Go และบทความเก่าจาก Medium</p>
+    {% else %}
     <h1>Engineering <span>notes.</span></h1>
-    <p>Guides in Thai, a browser game built with Go and my earlier writing.</p>
+    <p>Practical guides, a browser game built with Go and earlier writing from Medium.</p>
+    {% endif %}
   </header>
-  <nav class="filters" aria-label="Filter notes" hidden>
-    <a href="#index" data-filter="all" aria-current="true">All</a>
+  <nav class="filters" aria-label="{{ ui.filter }}" hidden>
+    <a href="#index" data-filter="all" aria-current="true">{{ ui.all }}</a>
     <a href="#vscode" data-filter="VS Code">VS Code</a>
     <a href="#docker--container" data-filter="Docker">Docker</a>
     <a href="#golang" data-filter="Go">Go</a>

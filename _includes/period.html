@@ -1,0 +1,10 @@
+{% assign labels = site.data.labels[page.lang] -%}
+{% assign from = include.role.start | split: "-" -%}
+{% assign start_month = from[1] | minus: 1 -%}
+<time datetime="{{ include.role.start }}">{{ labels.months[start_month] }} {{ from[0] }}</time> – {% if include.role.end -%}
+  {% assign until = include.role.end | split: "-" -%}
+  {% assign end_month = until[1] | minus: 1 -%}
+  <time datetime="{{ include.role.end }}">{{ labels.months[end_month] }} {{ until[0] }}</time>
+{% else -%}
+  <strong>{{ labels.present }}</strong>
+{% endif -%}

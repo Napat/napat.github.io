@@ -1,21 +1,26 @@
 ---
 layout: default
 ---
+{% assign ui = site.data.labels[page.lang] %}
+{% assign source = page %}
+{% if page.lang == 'en' %}
+  {% assign source = site.archive | where: 'slug', page.slug | first %}
+{% endif %}
 <article class="wrap reading archived">
-  <a class="back" href="/README.html#medium" lang="en">{% include icon.html name='arrow' %} Medium archive</a>
+  <a class="back" href="{{ page.prefix }}/README.html#medium">{% include icon.html name='arrow' %} {{ ui.archive }}</a>
   <header class="story-head">
-    <span class="story-topic" lang="en">{{ page.subject }}</span>
+    <span class="story-topic" lang="en">{{ source.subject }}{% if page.lang == 'en' %} · Condensed English edition{% endif %}</span>
     <h1>{{ page.title | escape }}</h1>
     <div class="story-meta">
-      {% include medium-date.html date=page.original_date %}
-      <a href="{{ page.original_url | escape }}" rel="external">ต้นฉบับบน Medium โดย @napatrc <span aria-hidden="true">↗</span></a>
+      {% include medium-date.html date=source.original_date %}
+      <a href="{{ source.original_url | escape }}" rel="external">{% if page.lang == 'th' %}ต้นฉบับบน Medium โดย @napatrc{% else %}Original by @napatrc on Medium{% endif %} <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <div class="prose">
     {{ content }}
   </div>
-  <nav class="story-end" aria-label="อ่านเพิ่มเติม">
-    <a class="back" href="/README.html#medium">{% include icon.html name='arrow' %} กลับไปที่คลังบทความ</a>
-    <a class="more" href="#top">กลับด้านบน <span aria-hidden="true">↑</span></a>
+  <nav class="story-end" aria-label="{{ ui.more }}">
+    <a class="back" href="{{ page.prefix }}/README.html#medium">{% include icon.html name='arrow' %} {{ ui.archive }}</a>
+    <a class="more" href="#top">{{ ui.top }} <span aria-hidden="true">↑</span></a>
   </nav>
 </article>

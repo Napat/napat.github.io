@@ -1,4 +1,6 @@
 - id: go
+  title_th: ตั้งค่า Go ใน VS Code
+  description_th: ติดตั้งเครื่องมือ Go ตั้งค่าจัดรูปแบบโค้ด รันเทสต์ และแสดงผลความครอบคลุมของเทสต์
   title: Setting up Go in VS Code
   path: /vscode/golang.html
   topic: VS Code,Go
@@ -7,6 +9,8 @@
   anchor: golang-vscode-setup
   next: extensions
 - id: docker
+  title_th: รัน Docker ด้วยผู้ใช้ที่ไม่ใช่ root
+  description_th: รันแอปในคอนเทนเนอร์ด้วยผู้ใช้ทั่วไปและเปิดบริการบนพอร์ต 80
   title: Running Docker as non-root
   path: /docker/nonroot.html
   topic: Docker
@@ -15,12 +19,16 @@
   anchor: docker-with-non-root-user-and-cap_net_bind_service
   next: snake
 - id: snake
+  title_th: เกมงูเขียนด้วย Go
+  description_th: เล่นเกมงูในเบราว์เซอร์ หรือลองรันเกมที่สร้างด้วย Ebitengine บนเครื่องของคุณ
   title: Snake in Go
   path: /golang_2d_snake_game/
   topic: Go
   label: Go · WebAssembly
   description: Play Snake in your browser or run the Ebitengine game on your machine.
 - id: extensions
+  title_th: แนะนำส่วนขยาย VS Code ให้ทีม
+  description_th: แชร์รายการส่วนขยายที่ทีมใช้ผ่านไฟล์เดียวในโปรเจกต์
   title: Recommending VS Code extensions
   path: /vscode/extensions.html
   topic: VS Code

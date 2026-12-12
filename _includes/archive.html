@@ -2,21 +2,24 @@
 {% assign count = include.limit | default: stories.size %}
 <section class="archive" id="medium" aria-labelledby="archive-heading">
   <div class="section-head">
-    <h2 id="archive-heading">Medium archive</h2>
+    <h2 id="archive-heading">{{ ui.archive }}</h2>
     {% if count < stories.size %}
-    <a class="more" href="/README.html#medium">All {{ stories.size }} posts {% include icon.html name='arrow' %}</a>
+    <a class="more" href="{{ page.prefix }}/README.html#medium">{% if page.lang == 'th' %}ดูทั้งหมด {{ stories.size }} เรื่อง{% else %}All {{ stories.size }} posts{% endif %} {% include icon.html name='arrow' %}</a>
     {% else %}
     <a class="more" href="https://medium.com/@napatrc">@napatrc <span aria-hidden="true">↗</span></a>
     {% endif %}
   </div>
   <ul class="story-list">
     {% for story in stories limit:count %}
+    {% assign translation = site.english | where: "slug", story.slug | first %}
+    {% assign post = story %}
+    {% if page.lang == "en" and translation %}{% assign post = translation %}{% endif %}
     <li data-topic="{{ story.topics }}">
-      <a class="story" href="{{ story.url }}">
+      <a class="story" href="{{ post.url }}">
         <img src="{{ story.preview }}" loading="lazy" width="144" height="81" alt="">
         <div>
           <span class="story-topic">{{ story.subject }}</span>
-          <h3 lang="th">{{ story.title | escape }}</h3>
+          <h3 lang="{{ post.lang }}">{{ post.title | escape }}</h3>
         </div>
         {% include medium-date.html date=story.original_date %}
         {% include icon.html name='arrow' %}

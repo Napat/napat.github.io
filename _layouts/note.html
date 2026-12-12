@@ -1,24 +1,25 @@
 ---
 layout: default
 ---
+{% assign ui = site.data.labels[page.lang] %}
 {% assign note = site.data.notes | where: "id", page.note | first %}
 {% assign related = site.data.notes | where: "id", note.next | first %}
 <article class="wrap reading {{ note.id }}">
-  <a class="back" href="/README.html">{% include icon.html name='arrow' %} All notes</a>
+  <a class="back" href="{{ page.prefix }}/README.html">{% include icon.html name='arrow' %} {{ ui.all_notes }}</a>
   <header class="article-head">
     <div>
       <span class="eyebrow">{{ note.label }}</span>
-      <h1 id="{{ note.anchor }}">{{ note.title }}</h1>
+      <h1 id="{{ note.anchor }}">{% if page.lang == 'th' %}{{ note.title_th }}{% else %}{{ note.title }}{% endif %}</h1>
     </div>
     <img src="/assets/art/{{ note.id }}.webp" alt="" width="828" height="466">
   </header>
-  <div class="prose" lang="th">
+  <div class="prose">
     {{ content }}
   </div>
-  <aside class="next" aria-label="Next note">
-    <a href="{{ related.path }}">
+  <aside class="next" aria-label="{{ ui.more }}">
+    <a href="{% unless related.id == 'snake' %}{{ page.prefix }}{% endunless %}{{ related.path }}">
       <img src="/assets/art/{{ related.id }}.webp" loading="lazy" width="828" height="466" alt="">
-      <div><span class="eyebrow">Read next</span><strong>{{ related.title }}</strong></div>
+      <div><span class="eyebrow">{{ ui.more }}</span><strong>{% if page.lang == 'th' %}{{ related.title_th }}{% else %}{{ related.title }}{% endif %}</strong></div>
       {% include icon.html name='arrow' %}
     </a>
   </aside>

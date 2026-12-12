@@ -1,10 +1,24 @@
 title: Napat Rungruangbangchan
 url: https://napat.github.io
+linkedin: https://www.linkedin.com/in/napatrc/
 collections:
   archive:
     output: true
     permalink: /blog/:name/
+  english:
+    output: true
+    permalink: /en/blog/:name/
 defaults:
+  - scope:
+      path: ""
+    values:
+      lang: th
+      prefix: ""
+  - scope:
+      path: en
+    values:
+      lang: en
+      prefix: /en
   - scope:
       path: ""
       type: archive
@@ -12,6 +26,14 @@ defaults:
       layout: archived
       section: article
       lang: th
+  - scope:
+      path: ""
+      type: english
+    values:
+      layout: archived
+      section: article
+      lang: en
+      prefix: /en
 plugins:
   - jekyll-relative-links
 relative_links:

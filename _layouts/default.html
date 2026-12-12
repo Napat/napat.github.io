@@ -3,8 +3,20 @@
 {% endif -%}
 {% assign title = entry.title | default: page.title -%}
 {% assign description = entry.description | default: page.description -%}
+{% if page.note and page.lang == 'th' -%}
+  {% assign title = entry.title_th -%}
+  {% assign description = entry.description_th -%}
+{% endif -%}
+{% assign ui = site.data.labels[page.lang] -%}
+{% assign route = page.url -%}
+{% if page.lang == 'en' %}{% assign route = page.url | remove_first: '/en' %}{% endif -%}
+{% assign cover = page.image -%}
+{% if page.collection == 'english' -%}
+  {% assign original = site.archive | where: 'slug', page.slug | first -%}
+  {% assign cover = original.image -%}
+{% endif -%}
 <!doctype html>
-<html lang="{{ page.lang | default: 'en' }}">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,25 +24,33 @@
   <title>{{ title | escape }} · {{ site.title }}</title>
   <meta name="description" content="{{ description | escape }}">
   <link rel="canonical" href="{% if page.original_url %}{{ page.original_url | escape }}{% else %}{{ site.url }}{{ page.url }}{% endif %}">
+  <link rel="alternate" hreflang="th" href="{{ site.url }}{{ route }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/en{{ route }}">
   <meta property="og:title" content="{{ title | escape }} · Napat">
   <meta property="og:description" content="{{ description | escape }}">
-  <meta property="og:image" content="{{ site.url }}{% if page.image %}{{ page.image }}{% else %}/assets/art/{{ entry.id | default: 'bangkok' }}.webp{% endif %}">
+  <meta property="og:image" content="{{ site.url }}{% if cover %}{{ cover }}{% else %}/assets/art/{{ entry.id | default: 'bangkok' }}.webp{% endif %}">
   <link rel="icon" type="image/webp" href="/assets/art/terminal.webp">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=archive-dates">
-  <script src="/assets/site.js?v=archive" defer></script>
+  {% if page.lang == "th" %}<link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-600-normal.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="stylesheet" href="/assets/site.css?v=portrait-1">
+  <script src="/assets/site.js?v=portrait-1" defer></script>
 </head>
 <body class="{{ page.section }}" id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast" lang="en">
-    <nav class="wrap nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/art/terminal.webp" width="42" height="42" alt="">Napat<span>.</span></a>
-      <a href="/"{% if page.section == 'home' %} aria-current="page"{% endif %}>Home</a>
-      <a href="/README.html"{% if page.section == 'library' %} aria-current="page"{% elsif page.section == 'article' %} aria-current="location"{% endif %}>Notes</a>
-      <a href="/#about">About</a>
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  <header class="mast">
+    <nav class="wrap nav" aria-label="{{ ui.main }}">
+      <a class="brand" href="{{ page.prefix }}/" aria-label="Napat · {{ ui.home }}"><img src="/assets/art/terminal.webp" width="42" height="42" alt="">Napat<span>.</span></a>
+      <a href="{{ page.prefix }}/README.html"{% if page.section == 'library' %} aria-current="page"{% elsif page.section == 'article' %} aria-current="location"{% endif %}>{{ ui.notes }}</a>
+      <a href="{{ page.prefix }}/#experience">{{ ui.work_short }}</a>
+      <a href="{{ page.prefix }}/#about">{{ ui.about_short }}</a>
       <span class="social">
         <a href="https://github.com/Napat" aria-label="GitHub" title="GitHub">{% include icon.html name='github' %}</a>
+        <a href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn">{% include icon.html name='linkedin' %}</a>
         <a href="https://medium.com/@napatrc" aria-label="Medium" title="Medium">{% include icon.html name='medium' %}</a>
+      </span>
+      <span class="languages">
+        <a lang="th" hreflang="th" aria-label="ภาษาไทย" href="{{ route }}"{% if page.lang == 'th' %} aria-current="page"{% endif %}>ไทย</a>
+        <a lang="en" hreflang="en" aria-label="English" href="/en{{ route }}"{% if page.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
       </span>
     </nav>
   </header>
@@ -39,11 +59,12 @@
     {{ content }}
   </main>
 
-  <footer class="wrap footer" lang="en">
+  <footer class="wrap footer">
     <span>© {{ site.title }}</span>
     <a href="https://github.com/Napat">GitHub</a>
+    <a href="{{ site.linkedin }}">LinkedIn</a>
     <a href="https://medium.com/@napatrc">Medium</a>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#top">{{ ui.top }} <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
 </html>

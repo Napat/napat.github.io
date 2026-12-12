@@ -1,7 +1,7 @@
 {% assign months = "มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม" | split: " " -%}
 {% assign parts = include.date | split: "-" -%}
 {% assign month = parts[1] | minus: 1 -%}
-<div class="published" lang="th">
-  <span>{% include icon.html name='calendar' %} เผยแพร่ครั้งแรก</span>
-  <time datetime="{{ include.date }}">{{ parts[2] | plus: 0 }} {{ months[month] }} {{ parts[0] }}</time>
+<div class="published">
+  <span>{% include icon.html name='calendar' %} {{ ui.published }}</span>
+  <time datetime="{{ include.date }}">{% if page.lang == 'en' %}{{ include.date | date: "%-d %B %Y" }}{% else %}{{ parts[2] | plus: 0 }} {{ months[month] }} {{ parts[0] }}{% endif %}</time>
 </div>

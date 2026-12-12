@@ -1,0 +1,54 @@
+th:
+  skip: ข้ามไปยังเนื้อหา
+  main: เมนูหลัก
+  home: หน้าแรก
+  notes: บทความ
+  work: ประวัติการทำงาน
+  work_short: งาน
+  about: เกี่ยวกับผม
+  about_short: เกี่ยวกับ
+  contact: ติดต่อ
+  email: อีเมล
+  location: กรุงเทพฯ ประเทศไทย
+  portrait: ภาพวาด Napat ที่โต๊ะทำงานริมแม่น้ำเจ้าพระยายามค่ำ
+  browse: อ่านบทความ
+  play: เล่นเกมงู
+  featured: บทความแนะนำ
+  all: ทั้งหมด
+  all_notes: บทความทั้งหมด
+  archive: บทความจาก Medium
+  published: เผยแพร่ครั้งแรก
+  more: อ่านต่อ
+  top: กลับด้านบน
+  tools: ภาษาและเครื่องมือ
+  filter: เลือกหัวข้อ
+  present: ปัจจุบัน
+  history: ดูทั้ง 5 ตำแหน่งที่ Forth
+  months: [ม.ค., ก.พ., มี.ค., เม.ย., พ.ค., มิ.ย., ก.ค., ส.ค., ก.ย., ต.ค., พ.ย., ธ.ค.]
+en:
+  skip: Skip to content
+  main: Main navigation
+  home: Home
+  notes: Notes
+  work: Work experience
+  work_short: Work
+  about: About
+  about_short: About
+  contact: Contact
+  email: Email
+  location: Bangkok, Thailand
+  portrait: Pixel portrait of Napat at his desk overlooking the Chao Phraya at dusk
+  browse: Browse notes
+  play: Play Snake
+  featured: Featured notes
+  all: All
+  all_notes: All notes
+  archive: Medium archive
+  published: First published
+  more: Read next
+  top: Back to top
+  tools: Languages and tools
+  filter: Filter notes
+  present: Present
+  history: See all 5 roles at Forth
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

@@ -1,3 +1,13 @@
+// Both languages have real URLs. Carry over section links and the active notes filter.
+const languages = document.querySelectorAll('.languages a');
+function syncSection() {
+  for (const link of languages) link.hash = location.hash;
+}
+syncSection();
+window.addEventListener('hashchange', syncSection);
+
+const thai = document.documentElement.lang === 'th';
+const copyLabel = thai ? 'คัดลอก' : 'Copy';
 const filters = document.querySelector('.filters');
 if (filters) {
   const links = Array.from(filters.querySelectorAll('a'));
@@ -24,30 +34,32 @@ if (filters) {
 
 for (const pre of document.querySelectorAll('.prose pre')) {
   pre.tabIndex = 0;
+  pre.setAttribute('role', 'region');
+  pre.setAttribute('aria-label', thai ? 'ตัวอย่างโค้ด' : 'Code sample');
   const box = pre.closest('div.highlighter-rouge, .snippet');
   if (!box || !navigator.clipboard) continue;
 
   const bar = document.createElement('div');
   bar.className = 'code-tools';
-  bar.lang = 'en';
+  bar.lang = document.documentElement.lang;
   const language = box.className.match(/language-([\w-]+)/)?.[1];
   bar.textContent = language?.toUpperCase() || 'SHELL';
   const copy = document.createElement('button');
   copy.type = 'button';
-  copy.textContent = 'Copy';
+  copy.textContent = copyLabel;
   copy.setAttribute('aria-live', 'polite');
   let reset;
   copy.addEventListener('click', async () => {
     clearTimeout(reset);
     try {
       await navigator.clipboard.writeText(pre.textContent.trimEnd());
-      copy.textContent = 'Copied!';
+      copy.textContent = thai ? 'คัดลอกแล้ว' : 'Copied!';
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(pre);
-      copy.textContent = 'Selected — copy manually';
+      copy.textContent = thai ? 'เลือกแล้ว กรุณาคัดลอกเอง' : 'Selected — copy manually';
     }
-    reset = setTimeout(() => { copy.textContent = 'Copy'; }, 2200);
+    reset = setTimeout(() => { copy.textContent = copyLabel; }, 2200);
   });
   bar.append(copy);
   box.prepend(bar);

@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{% assign ui = site.data.labels[page.lang] %}
+<section class="hero">
+  <img class="skyline" src="/assets/art/napat-bangkok.webp"
+       srcset="/assets/art/napat-bangkok-small.webp 1360w, /assets/art/napat-bangkok.webp 2042w"
+       sizes="(max-width: 51rem) max(680px, 158vw), (max-width: 70rem) 1160px, 100vw"
+       width="2042" height="770" fetchpriority="high" alt="{{ ui.portrait }}">
+  <div class="wrap intro">
+    <div class="location">{% include icon.html name='pin' %} {{ ui.location }}</div>
+    {% if page.lang == 'th' %}
+    <h1>สวัสดีครับ ผม<span>โจ้</span></h1>
+    <p>ผมดูแลทีม Backend ที่ Codefin<br>ออกแบบ API และพัฒนาไมโครเซอร์วิสด้วย Go</p>
+    {% else %}
+    <h1>Hi, I’m <span>Joe.</span></h1>
+    <p>I lead a backend team at Codefin.<br>We build APIs and microservices in Go.</p>
+    {% endif %}
+    <div class="actions">
+      <a class="button" href="{{ page.prefix }}/README.html">{{ ui.browse }} {% include icon.html name='arrow' %}</a>
+      <a class="button secondary" href="{{ site.linkedin }}">{% include icon.html name='linkedin' %} LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap featured" aria-labelledby="featured-title">
+  <div class="section-head">
+    <h2 id="featured-title">{{ ui.featured }}</h2>
+    <a class="more" href="{{ page.prefix }}/README.html">{{ ui.all_notes }} {% include icon.html name='arrow' %}</a>
+  </div>
+  <div class="cards">
+    {% for item in site.data.notes %}
+    {% include card.html item=item level=3 %}
+    {% endfor %}
+  </div>
+</section>
+
+{% include experience.html %}
+
+<div class="wrap">
+  {% include archive.html limit=3 %}
+</div>
+
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">{{ ui.about }}</h2>
+    {% if page.lang == 'th' %}
+    <p>ผมชื่อ <strong lang="en">{{ site.title }}</strong> เรียกผมว่าโจ้ได้ครับ ผมเรียนวิศวกรรมโทรคมนาคมที่ สจล. ทั้งปริญญาตรีและโท สนใจระบบฝังตัว และชอบทำเครื่องมือที่ช่วยให้ทีมเขียนโค้ดได้สะดวกขึ้น</p>
+    <p>ผมแชร์ <a href="https://github.com/Napat/skills">ทักษะสำหรับ AI Agent</a> ไว้บน GitHub และเขียนบันทึกจากการทำงานลง <a href="https://medium.com/@napatrc">Medium</a></p>
+    {% else %}
+    <p>I’m <strong>{{ site.title }}</strong>. You can call me Joe. I studied telecommunications engineering at KMITL for both my bachelor’s and master’s degrees. I enjoy working with embedded systems and building tools for other developers.</p>
+    <p>I share my <a href="https://github.com/Napat/skills">AI agent skills</a> on GitHub and write about what I learn on <a href="https://medium.com/@napatrc">Medium</a>.</p>
+    {% endif %}
+    <details>
+      <summary>{{ ui.tools }}</summary>
+      <p lang="en">Go, C, Python, SQL, Kafka, Redis, Elasticsearch, Kubernetes, Google Cloud, Colab, Linux device drivers, IoT.</p>
+    </details>
+    <a class="more play" href="/golang_2d_snake_game/web/index.html">{% include icon.html name='play' %} {{ ui.play }}</a>
+  </div>
+  <div class="contact">
+    <h2>{{ ui.contact }}</h2>
+    <dl>
+      <dt>LinkedIn</dt><dd><a href="{{ site.linkedin }}">in/napatrc</a></dd>
+      <dt>{{ ui.email }}</dt><dd>Napat.joe [at] gmail.com</dd>
+      <dt>LINE</dt><dd>Joe_jj</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Napat">@Napat</a></dd>
+      <dt>Medium</dt><dd><a href="https://medium.com/@napatrc">@napatrc</a></dd>
+    </dl>
+  </div>
+</section>
+
+<figure class="wrap quote">
+  <img src="/images/kangaroo.png" width="66" height="52" loading="lazy" alt="">
+  {% if page.lang == 'th' %}
+  <blockquote>“จงตั้งจิตให้มั่นอยู่กับปัจจุบัน”</blockquote>
+  <figcaption>— พระพุทธเจ้า</figcaption>
+  {% else %}
+  <blockquote>“Concentrate the mind on the present moment.”</blockquote>
+  <figcaption>— Buddha</figcaption>
+  {% endif %}
+</figure>

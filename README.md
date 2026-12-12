@@ -1,8 +1,8 @@
 ---
 layout: library
-title: Engineering notes
+title: บันทึกการพัฒนาซอฟต์แวร์
 section: library
-description: Notes on Go, VS Code and Docker, plus a playable WebAssembly project.
+description: คู่มือ Go, VS Code และ Docker เกมงูที่เล่นได้ในเบราว์เซอร์ และบทความเก่าจาก Medium
 permalink: /README.html
 ---
 
