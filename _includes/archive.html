@@ -15,12 +15,10 @@
       <a class="story" href="{{ story.url }}">
         <img src="{{ story.preview }}" loading="lazy" width="144" height="81" alt="">
         <div>
-          <div class="byline">
-            <time datetime="{{ story.original_date }}">{{ story.original_date | date: "%-d %b %Y" }}</time>
-            <span>{{ story.subject }}</span>
-          </div>
+          <span class="story-topic">{{ story.subject }}</span>
           <h3 lang="th">{{ story.title | escape }}</h3>
         </div>
+        {% include medium-date.html date=story.original_date %}
         {% include icon.html name='arrow' %}
       </a>
     </li>

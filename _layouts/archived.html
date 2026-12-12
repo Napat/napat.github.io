@@ -4,12 +4,12 @@ layout: default
 <article class="wrap reading archived">
   <a class="back" href="/README.html#medium" lang="en">{% include icon.html name='arrow' %} Medium archive</a>
   <header class="story-head">
-    <div class="byline" lang="en">
-      <time datetime="{{ page.original_date }}">{{ page.original_date | date: "%-d %B %Y" }}</time>
-      <span>{{ page.subject }}</span>
-    </div>
+    <span class="story-topic" lang="en">{{ page.subject }}</span>
     <h1>{{ page.title | escape }}</h1>
-    <p>เผยแพร่ครั้งแรกบน <a href="{{ page.original_url | escape }}" rel="external">Medium โดย @napatrc <span aria-hidden="true">↗</span></a></p>
+    <div class="story-meta">
+      {% include medium-date.html date=page.original_date %}
+      <a href="{{ page.original_url | escape }}" rel="external">ต้นฉบับบน Medium โดย @napatrc <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
   <div class="prose">
     {{ content }}
